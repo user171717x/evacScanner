@@ -611,23 +611,25 @@
       }
 
       async function switchCamera() {
-        if (typeof Html5Qrcode !== 'undefined' && Html5Qrcode.getCameras && cameras.length < 2) {
+        showToast('Ищу камеры...', true);
+        await stopCamera();
+        if (typeof Html5Qrcode !== 'undefined' && Html5Qrcode.getCameras) {
           try {
             cameras = await Html5Qrcode.getCameras();
-            const backIdx = cameras.findIndex((c) => /back|rear|environment|0/i.test(c.label || ''));
-            if (currentCamIdx < 0) {
-              currentCamIdx = backIdx >= 0 ? backIdx : Math.max(0, cameras.length - 1);
-            }
           } catch (_) {
             cameras = [];
           }
         }
-        if (cameras.length < 2) {
+        if (!cameras || cameras.length < 2) {
           showToast('Найдена только одна камера', false);
+          await startCamera({ facingMode: 'environment' });
           return;
         }
+        if (currentCamIdx < 0) {
+          const backIdx = cameras.findIndex((c) => /back|rear|environment|0/i.test(c.label || ''));
+          currentCamIdx = backIdx >= 0 ? backIdx : 0;
+        }
         currentCamIdx = (currentCamIdx + 1) % cameras.length;
-        await stopCamera();
         await startCamera(cameras[currentCamIdx].id);
         showToast('Камера: ' + (cameras[currentCamIdx].label || `#${currentCamIdx + 1}`));
       }
