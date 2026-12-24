@@ -31,8 +31,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.96);
       border-bottom: 1px solid var(--border);
       padding: 8px 12px;
       display: flex;
@@ -40,19 +39,9 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .stats {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 10px 12px;
-    }
+    .title { font-size: 15px; font-weight: 700; }
+    .stats { font-size: 12px; color: var(--muted); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 10px 12px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -92,6 +81,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      -webkit-tap-highlight-color: transparent;
     }
     button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -108,6 +98,7 @@
       font-size: 13px;
       color: var(--muted);
       gap: 8px;
+      flex-wrap: wrap;
     }
     .toggle-row label {
       display: flex;
@@ -125,22 +116,10 @@
       padding: 9px 10px;
       font-size: 14px;
     }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .manual-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .manual-row { display: flex; gap: 6px; margin-top: 8px; }
     .manual-row input { flex: 1; }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .file-btn input { display: none; }
     .toast {
       position: fixed;
@@ -155,11 +134,9 @@
       font-size: 13px;
       z-index: 100;
       display: none;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-      max-width: 92vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      max-width: 94vw;
+      text-align: center;
     }
     .list-item {
       background: var(--card);
@@ -171,33 +148,11 @@
       flex-direction: column;
       gap: 6px;
     }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .item-name {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.3;
-      word-break: break-word;
-    }
-    .item-meta {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-      word-break: break-all;
-    }
-    .item-meta span {
-      display: inline-block;
-      margin-right: 8px;
-    }
-    .badge-bc {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-name { font-size: 14px; font-weight: 700; line-height: 1.3; word-break: break-word; }
+    .item-meta { font-size: 12px; color: var(--muted); line-height: 1.4; word-break: break-all; }
+    .item-meta span { display: inline-block; margin-right: 8px; }
+    .badge-bc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-weight: 600; }
     .item-actions {
       display: flex;
       align-items: center;
@@ -206,19 +161,8 @@
       border-top: 1px solid rgba(71, 85, 105, 0.5);
       padding-top: 6px;
     }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .qty-val {
-      min-width: 44px;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ok);
-    }
-    /* Modal */
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-val { min-width: 44px; text-align: center; font-size: 16px; font-weight: 800; color: var(--ok); }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -228,8 +172,9 @@
       align-items: flex-end;
       justify-content: center;
       padding: 10px;
+      pointer-events: none;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
     .modal {
       width: 100%;
       max-width: 540px;
@@ -240,37 +185,22 @@
       max-height: 92vh;
       overflow-y: auto;
     }
-    .modal h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .modal h3 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
     .field { margin-bottom: 9px; }
-    .field label {
-      display: block;
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .quick-qty { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .modal-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .empty { text-align: center; color: var(--muted); padding: 24px 12px; font-size: 13px; }
+    .err-banner {
+      display: none;
+      background: #450a0a;
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .quick-qty {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .modal-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 12px;
-      font-size: 13px;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -280,17 +210,19 @@
       <div class="title">БудХата — Приёмка (эвакуация)</div>
       <div class="stats" id="stats">Позиций: 0 · Единиц: 0</div>
     </div>
-    <button class="btn-ok btn-sm" id="btnExport">⬇ XLSX</button>
+    <button type="button" class="btn-ok btn-sm" id="btnExport">⬇ XLSX</button>
   </header>
 
   <div class="wrap">
-    <!-- Scanner Panel -->
+    <div id="errBanner" class="err-banner"></div>
+
     <div class="panel">
       <div id="reader"></div>
       <div class="cam-controls">
-        <button class="btn-primary" id="btnToggleCam">📷 Старт</button>
-        <button id="btnTorch" disabled>🔦 Свет</button>
-        <button class="btn-warn" id="btnNoBarcode">+ Без штрихкода</button>
+        <button type="button" class="btn-primary" id="btnToggleCam">📷 Старт</button>
+        <button type="button" id="btnSwitchCam" style="display:none;">🔄 Камера</button>
+        <button type="button" id="btnTorch" disabled>🔦 Свет</button>
+        <button type="button" class="btn-warn" id="btnNoBarcode">+ Без штрихкода</button>
       </div>
       <div class="toggle-row">
         <label>
@@ -301,30 +233,27 @@
       </div>
       <div class="manual-row">
         <input type="text" id="manualBarcode" placeholder="Штрихкод вручную..." />
-        <button class="btn-primary" id="btnManualOpen">OK</button>
+        <button type="button" class="btn-primary" id="btnManualOpen">OK</button>
       </div>
     </div>
 
-    <!-- Search & Actions -->
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="Поиск: штрихкод, название, старый арт., арт. поставщика..." style="flex:1; min-width:200px;" />
       <label class="file-btn">
         ⬆ Импорт XLSX
         <input type="file" id="fileImport" accept=".xlsx,.xls,.csv" />
       </label>
-      <button class="btn-danger btn-sm" id="btnClearAll">🗑 Сброс</button>
+      <button type="button" class="btn-danger btn-sm" id="btnClearAll">🗑 Сброс</button>
     </div>
 
-    <!-- Items List -->
     <div id="itemsList"></div>
   </div>
 
-  <!-- Add/Edit Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <h3>
         <span id="modalTitle">Новая позиция</span>
-        <button class="btn-sm" id="btnModalClose">✕</button>
+        <button type="button" class="btn-sm" id="btnModalClose">✕</button>
       </h3>
       <div class="field">
         <label>Штрихкод (BARCODE)</label>
@@ -345,7 +274,7 @@
         </div>
       </div>
       <div class="field">
-        <label id="fQtyLabel">Количество (QTY)</label>
+        <label>Количество (QTY)</label>
         <input type="number" id="fQty" step="any" value="1" />
         <div class="quick-qty" id="quickQty">
           <button type="button" class="btn-sm" data-delta="-1">-1</button>
@@ -370,4 +299,539 @@
         <button type="button" class="btn-danger btn-sm" id="btnDeleteItem" style="display:none;">Удалить</button>
         <div style="display:flex; gap:8px; margin-left:auto;">
           <button type="button" id="btnCancelModal">Отмена</button>
-          <button
+          <button type="button" class="btn-ok" id="btnSaveItem">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'budhata_evac_inventory_v1';
+      const PREFS_KEY = 'budhata_evac_prefs_v1';
+
+      let items = [];
+      let editingIndex = -1;
+      let html5Qr = null;
+      let camRunning = false;
+      let torchOn = false;
+      let lastCode = '';
+      let lastScanTime = 0;
+      let cameras = [];
+      let currentCamIdx = -1;
+
+      function showErr(msg) {
+        const el = document.getElementById('errBanner');
+        if (!el) return;
+        el.style.display = 'block';
+        el.textContent = 'Ошибка: ' + msg;
+      }
+
+      window.addEventListener('error', function (e) {
+        showErr((e && e.message) ? e.message : 'Неизвестная ошибка скрипта');
+      });
+
+      function showToast(msg, ok = true) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.borderColor = ok ? 'var(--ok)' : 'var(--warn)';
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+      }
+
+      function beep(ok = true) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = ok ? 880 : 440;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => { try { osc.stop(); ctx.close(); } catch (_) {} }, ok ? 90 : 180);
+        } catch (_) {}
+      }
+
+      function nowStr() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          items = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          items = [];
+          showErr('Повреждён localStorage: ' + err.message);
+        }
+        try {
+          const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+          document.getElementById('chkAutoPlus').checked = !!prefs.autoPlus;
+        } catch (_) {}
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          showErr('Не удалось сохранить в память: ' + err.message);
+        }
+        updateStats();
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            autoPlus: document.getElementById('chkAutoPlus').checked
+          }));
+        } catch (_) {}
+      }
+
+      function updateStats() {
+        const pos = items.length;
+        const totalQty = items.reduce((s, x) => s + (Number(x.QTY) || 0), 0);
+        document.getElementById('stats').textContent =
+          `Позиций: ${pos} · Единиц: ${Number.isInteger(totalQty) ? totalQty : totalQty.toFixed(2)}`;
+      }
+
+      function findIndexByBarcode(bc) {
+        const norm = String(bc || '').trim().toLowerCase();
+        if (!norm) return -1;
+        return items.findIndex((x) => String(x.BARCODE || '').trim().toLowerCase() === norm);
+      }
+
+      function generateNoBarcode() {
+        let max = 0;
+        for (const x of items) {
+          const m = String(x.BARCODE || '').match(/^NO-BC-(\d+)$/i);
+          if (m) max = Math.max(max, parseInt(m[1], 10));
+        }
+        return `NO-BC-${String(max + 1).padStart(3, '0')}`;
+      }
+
+      function changeQty(idx, delta) {
+        if (!items[idx]) return;
+        const next = Math.max(0, (Number(items[idx].QTY) || 0) + delta);
+        items[idx].QTY = Math.round(next * 1000) / 1000;
+        items[idx].UPDATED_AT = nowStr();
+        saveData();
+        renderList();
+      }
+
+      function openEditModal(idx) {
+        if (!items[idx]) return;
+        editingIndex = idx;
+        const item = items[idx];
+        document.getElementById('modalTitle').textContent = 'Редактировать позицию';
+        document.getElementById('fBarcode').value = item.BARCODE || '';
+        document.getElementById('fName').value = item.NAME || '';
+        document.getElementById('fOldSku').value = item.OLD_INTERNAL_SKU || '';
+        document.getElementById('fSupSku').value = item.SUPPLIER_SKU || '';
+        document.getElementById('fQty').value = item.QTY ?? 1;
+        document.getElementById('fNote').value = item.NOTE || '';
+        document.getElementById('fAddDelta').value = '';
+        document.getElementById('addDeltaWrap').style.display = 'block';
+        document.getElementById('btnDeleteItem').style.display = 'inline-flex';
+        document.getElementById('modalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('fAddDelta').focus(), 80);
+      }
+
+      function openNewModal(barcode) {
+        editingIndex = -1;
+        document.getElementById('modalTitle').textContent = 'Новая позиция';
+        document.getElementById('fBarcode').value = barcode || '';
+        document.getElementById('fName').value = '';
+        document.getElementById('fOldSku').value = '';
+        document.getElementById('fSupSku').value = '';
+        document.getElementById('fQty').value = 1;
+        document.getElementById('fNote').value = '';
+        document.getElementById('fAddDelta').value = '';
+        document.getElementById('addDeltaWrap').style.display = 'none';
+        document.getElementById('btnDeleteItem').style.display = 'none';
+        document.getElementById('modalBackdrop').classList.add('open');
+        setTimeout(() => document.getElementById('fName').focus(), 80);
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+
+      function renderList() {
+        try {
+          const q = document.getElementById('searchInput').value.trim().toLowerCase();
+          const box = document.getElementById('itemsList');
+
+          const filtered = items
+            .map((item, idx) => ({ item, idx }))
+            .filter(({ item }) => {
+              if (!q) return true;
+              return [item.BARCODE, item.NAME, item.OLD_INTERNAL_SKU, item.SUPPLIER_SKU, item.NOTE]
+                .some((v) => String(v || '').toLowerCase().includes(q));
+            })
+            .reverse();
+
+          if (!filtered.length) {
+            box.innerHTML = `<div class="empty">${items.length ? 'Ничего не найдено по запросу' : 'Пока пусто. Отсканируйте товар или нажмите «+ Без штрихкода».'}</div>`;
+            return;
+          }
+
+          box.innerHTML = filtered.map(({ item, idx }) => `
+            <div class="list-item" data-idx="${idx}">
+              <div class="item-top">
+                <div style="min-width:0; flex:1;">
+                  <div class="item-name">${escapeHtml(item.NAME || '(без названия)')}</div>
+                  <div class="item-meta">
+                    <span class="badge-bc">${escapeHtml(item.BARCODE || '')}</span>
+                    ${item.OLD_INTERNAL_SKU ? `<span>Старый: <b>${escapeHtml(item.OLD_INTERNAL_SKU)}</b></span>` : ''}
+                    ${item.SUPPLIER_SKU ? `<span>Пост.: <b>${escapeHtml(item.SUPPLIER_SKU)}</b></span>` : ''}
+                    ${item.NOTE ? `<span>· ${escapeHtml(item.NOTE)}</span>` : ''}
+                  </div>
+                </div>
+                <button type="button" class="btn-sm" data-act="edit" data-idx="${idx}">✎</button>
+              </div>
+              <div class="item-actions">
+                <div class="qty-controls">
+                  <button type="button" class="btn-sm" data-act="qty" data-delta="-1" data-idx="${idx}">−</button>
+                  <span class="qty-val">${Number(item.QTY) || 0}</span>
+                  <button type="button" class="btn-sm" data-act="qty" data-delta="1" data-idx="${idx}">+</button>
+                  <button type="button" class="btn-sm" data-act="qty" data-delta="5" data-idx="${idx}">+5</button>
+                </div>
+                <span class="item-meta" style="font-size:11px;">${escapeHtml((item.UPDATED_AT || '').slice(5, 16))}</span>
+              </div>
+            </div>
+          `).join('');
+        } catch (err) {
+          showErr('Ошибка отображения списка: ' + err.message);
+        }
+      }
+
+      function handleScannedCode(code) {
+        const clean = String(code || '').trim();
+        if (!clean) return;
+        document.getElementById('lastScanLabel').textContent = `Посл.: ${clean}`;
+        const idx = findIndexByBarcode(clean);
+
+        if (idx >= 0) {
+          beep(true);
+          if (document.getElementById('chkAutoPlus').checked) {
+            changeQty(idx, 1);
+            showToast(`+1 → ${items[idx].NAME || clean} (${items[idx].QTY})`, true);
+          } else {
+            openEditModal(idx);
+          }
+        } else {
+          beep(false);
+          openNewModal(clean);
+        }
+      }
+
+      function getActiveVideoTrack() {
+        const video = document.querySelector('#reader video');
+        if (video && video.srcObject && video.srcObject.getVideoTracks) {
+          const tracks = video.srcObject.getVideoTracks();
+          return tracks && tracks.length ? tracks[0] : null;
+        }
+        return null;
+      }
+
+      async function stopCamera() {
+        if (html5Qr && camRunning) {
+          try { await html5Qr.stop(); } catch (_) {}
+          try { html5Qr.clear(); } catch (_) {}
+        }
+        camRunning = false;
+        torchOn = false;
+        document.getElementById('btnTorch').disabled = true;
+        document.getElementById('btnTorch').textContent = '🔦 Свет';
+        document.getElementById('btnToggleCam').textContent = '📷 Старт';
+      }
+
+      async function startCamera(cameraConfig) {
+        if (typeof Html5Qrcode === 'undefined') {
+          showToast('Библиотека сканера не загрузилась (проверьте интернет)', false);
+          return;
+        }
+        html5Qr = new Html5Qrcode('reader');
+        try {
+          await html5Qr.start(
+            cameraConfig,
+            { fps: 12, qrbox: { width: 240, height: 90 } },
+            (decodedText) => {
+              const now = Date.now();
+              if (decodedText === lastCode && now - lastScanTime < 1400) return;
+              lastCode = decodedText;
+              lastScanTime = now;
+              if (!document.getElementById('modalBackdrop').classList.contains('open')) {
+                handleScannedCode(decodedText);
+              }
+            },
+            () => {}
+          );
+          camRunning = true;
+          document.getElementById('btnToggleCam').textContent = '⏹ Стоп';
+          document.getElementById('btnTorch').disabled = false;
+        } catch (err) {
+          showToast('Не удалось запустить камеру: ' + (err && err.message ? err.message : err), false);
+        }
+      }
+
+      async function toggleCamera() {
+        if (camRunning) {
+          await stopCamera();
+          return;
+        }
+        if (typeof Html5Qrcode !== 'undefined' && Html5Qrcode.getCameras && !cameras.length) {
+          try {
+            cameras = await Html5Qrcode.getCameras();
+            const backIdx = cameras.findIndex((c) => /back|rear|environment|0/i.test(c.label || ''));
+            currentCamIdx = backIdx >= 0 ? backIdx : Math.max(0, cameras.length - 1);
+            if (cameras.length > 1) {
+              document.getElementById('btnSwitchCam').style.display = 'inline-flex';
+            }
+          } catch (_) {
+            cameras = [];
+          }
+        }
+        const cfg = (cameras.length && currentCamIdx >= 0) ? cameras[currentCamIdx].id : { facingMode: 'environment' };
+        await startCamera(cfg);
+      }
+
+      async function switchCamera() {
+        if (cameras.length < 2) return;
+        currentCamIdx = (currentCamIdx + 1) % cameras.length;
+        await stopCamera();
+        await startCamera(cameras[currentCamIdx].id);
+        showToast('Камера: ' + (cameras[currentCamIdx].label || `#${currentCamIdx + 1}`));
+      }
+
+      async function toggleTorch() {
+        if (!camRunning) return;
+        const track = getActiveVideoTrack();
+        if (!track) {
+          showToast('Нет активного видеопотока', false);
+          return;
+        }
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+        if (!('torch' in caps)) {
+          showToast(`Нет torch у: ${track.label || 'этой камеры'}`, false);
+          return;
+        }
+        const nextState = !torchOn;
+        try {
+          await track.applyConstraints({ advanced: [{ torch: nextState }] });
+          torchOn = nextState;
+          document.getElementById('btnTorch').textContent = torchOn ? '🔦 Выкл' : '🔦 Свет';
+        } catch (err) {
+          try {
+            await html5Qr.applyVideoConstraints({ advanced: [{ torch: nextState }] });
+            torchOn = nextState;
+            document.getElementById('btnTorch').textContent = torchOn ? '🔦 Выкл' : '🔦 Свет';
+          } catch (err2) {
+            showToast(`Ошибка фонарика: ${err2 && err2.message ? err2.message : err2}`, false);
+          }
+        }
+      }
+
+      function exportXlsx() {
+        if (!items.length) {
+          showToast('Нет данных для экспорта', false);
+          return;
+        }
+        if (typeof XLSX === 'undefined') {
+          showToast('Библиотека XLSX не загрузилась (проверьте интернет)', false);
+          return;
+        }
+        const rows = items.map((x) => ({
+          BARCODE: x.BARCODE || '',
+          NAME: x.NAME || '',
+          OLD_INTERNAL_SKU: x.OLD_INTERNAL_SKU || '',
+          SUPPLIER_SKU: x.SUPPLIER_SKU || '',
+          QTY: Number(x.QTY) || 0,
+          NOTE: x.NOTE || '',
+          UPDATED_AT: x.UPDATED_AT || ''
+        }));
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws['!cols'] = [
+          { wch: 18 }, { wch: 36 }, { wch: 18 }, { wch: 18 },
+          { wch: 10 }, { wch: 24 }, { wch: 20 }
+        ];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'EVAC_INVENTORY');
+        const d = new Date();
+        const fname = `EVAC_INVENTORY_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.xlsx`;
+        XLSX.writeFile(wb, fname);
+        showToast(`Сохранено: ${fname}`);
+      }
+
+      function importXlsx(file) {
+        if (!file) return;
+        if (typeof XLSX === 'undefined') {
+          showToast('Библиотека XLSX не загрузилась', false);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const wb = XLSX.read(e.target.result, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            let added = 0, updated = 0;
+
+            for (const r of rows) {
+              const bc = String(r.BARCODE ?? r.barcode ?? '').trim();
+              if (!bc) continue;
+              const entry = {
+                BARCODE: bc,
+                NAME: String(r.NAME ?? r.name ?? '').trim(),
+                OLD_INTERNAL_SKU: String(r.OLD_INTERNAL_SKU ?? r.old_internal_sku ?? '').trim(),
+                SUPPLIER_SKU: String(r.SUPPLIER_SKU ?? r.supplier_sku ?? '').trim(),
+                QTY: Number(r.QTY ?? r.qty ?? 0) || 0,
+                NOTE: String(r.NOTE ?? r.note ?? '').trim(),
+                UPDATED_AT: String(r.UPDATED_AT ?? r.updated_at ?? nowStr()).trim()
+              };
+              const idx = findIndexByBarcode(bc);
+              if (idx >= 0) {
+                items[idx] = entry;
+                updated++;
+              } else {
+                items.push(entry);
+                added++;
+              }
+            }
+            saveData();
+            renderList();
+            showToast(`Импорт: +${added} новых, ${updated} обновл.`);
+          } catch (_) {
+            showToast('Ошибка чтения файла', false);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      // Безопасная привязка всех событий в самом начале
+      document.getElementById('itemsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        const act = btn.getAttribute('data-act');
+        if (act === 'edit') openEditModal(idx);
+        if (act === 'qty') changeQty(idx, Number(btn.getAttribute('data-delta')) || 0);
+      });
+
+      document.getElementById('btnToggleCam').addEventListener('click', toggleCamera);
+      document.getElementById('btnSwitchCam').addEventListener('click', switchCamera);
+      document.getElementById('btnTorch').addEventListener('click', toggleTorch);
+      document.getElementById('btnNoBarcode').addEventListener('click', () => openNewModal(generateNoBarcode()));
+      document.getElementById('chkAutoPlus').addEventListener('change', savePrefs);
+      document.getElementById('btnManualOpen').addEventListener('click', () => {
+        const inp = document.getElementById('manualBarcode');
+        handleScannedCode(inp.value);
+        inp.value = '';
+      });
+      document.getElementById('manualBarcode').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('btnManualOpen').click();
+      });
+      document.getElementById('searchInput').addEventListener('input', renderList);
+      document.getElementById('btnExport').addEventListener('click', exportXlsx);
+      document.getElementById('fileImport').addEventListener('change', (e) => {
+        importXlsx(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('btnClearAll').addEventListener('click', () => {
+        if (!items.length) return;
+        if (confirm(`Удалить все ${items.length} позиций из памяти? Сначала убедитесь, что выгрузили XLSX.`)) {
+          items = [];
+          saveData();
+          renderList();
+          showToast('Список очищен');
+        }
+      });
+
+      document.getElementById('btnModalClose').addEventListener('click', closeModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+      document.getElementById('quickQty').addEventListener('click', (e) => {
+        const delta = e.target.getAttribute('data-delta');
+        if (!delta) return;
+        const inp = document.getElementById('fQty');
+        const val = Math.max(0, (Number(inp.value) || 0) + Number(delta));
+        inp.value = Math.round(val * 1000) / 1000;
+      });
+      document.getElementById('btnApplyDelta').addEventListener('click', () => {
+        const d = Number(document.getElementById('fAddDelta').value) || 0;
+        if (!d) return;
+        const inp = document.getElementById('fQty');
+        inp.value = Math.round(((Number(inp.value) || 0) + d) * 1000) / 1000;
+        document.getElementById('fAddDelta').value = '';
+      });
+
+      document.getElementById('btnSaveItem').addEventListener('click', () => {
+        const bc = document.getElementById('fBarcode').value.trim();
+        const name = document.getElementById('fName').value.trim();
+        if (!bc && !name) {
+          showToast('Укажите штрихкод или название', false);
+          return;
+        }
+        const entry = {
+          BARCODE: bc || generateNoBarcode(),
+          NAME: name,
+          OLD_INTERNAL_SKU: document.getElementById('fOldSku').value.trim(),
+          SUPPLIER_SKU: document.getElementById('fSupSku').value.trim(),
+          QTY: Number(document.getElementById('fQty').value) || 0,
+          NOTE: document.getElementById('fNote').value.trim(),
+          UPDATED_AT: nowStr()
+        };
+
+        if (editingIndex >= 0) {
+          items[editingIndex] = entry;
+        } else {
+          const dup = findIndexByBarcode(entry.BARCODE);
+          if (dup >= 0) {
+            items[dup].QTY = Math.round(((Number(items[dup].QTY) || 0) + entry.QTY) * 1000) / 1000;
+            if (!items[dup].NAME && entry.NAME) items[dup].NAME = entry.NAME;
+            if (!items[dup].OLD_INTERNAL_SKU && entry.OLD_INTERNAL_SKU) items[dup].OLD_INTERNAL_SKU = entry.OLD_INTERNAL_SKU;
+            if (!items[dup].SUPPLIER_SKU && entry.SUPPLIER_SKU) items[dup].SUPPLIER_SKU = entry.SUPPLIER_SKU;
+            items[dup].UPDATED_AT = nowStr();
+          } else {
+            items.push(entry);
+          }
+        }
+        saveData();
+        renderList();
+        closeModal();
+        showToast('Сохранено');
+      });
+
+      document.getElementById('btnDeleteItem').addEventListener('click', () => {
+        if (editingIndex >= 0 && confirm('Удалить эту позицию?')) {
+          items.splice(editingIndex, 1);
+          saveData();
+          renderList();
+          closeModal();
+          showToast('Удалено');
+        }
+      });
+
+      loadData();
+      updateStats();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
